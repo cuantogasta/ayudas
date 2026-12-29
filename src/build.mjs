@@ -173,7 +173,7 @@ ${body}
 </main>
 ${footer()}
 ${pageData ? `<script type="application/json" id="page-data">${JSON.stringify(pageData).replace(/</g, '\\u003c')}</script>\n` : ''}<script type="module" src="${u('/assets/app.js')}?v=${ASSET_V['app.js']}"></script>
-</body>
+${CFG.cloudflareToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(CFG.cloudflareToken)}"}'></script>\n` : ''}</body>
 </html>
 `;
 }
